@@ -1,9 +1,1568 @@
-body{margin:0;height:100vh;display:grid;place-items:center;background:linear-gradient(#8fdfff,#ffe8f5);overflow:hidden;font-family:sans-serif}
-.sky{position:fixed;inset:0}
-.rainbow{position:absolute;width:120%;height:260px;left:-10%;top:-120px;background:conic-gradient(red,orange,yellow,green,cyan,blue,violet,red);border-radius:50%;filter:blur(20px);opacity:.25}
-.card{position:relative;background:#ffffff99;padding:28px;border-radius:28px;backdrop-filter:blur(12px);text-align:center}
-#pet{width:180px;animation:bob 2s ease-in-out infinite}
-#pop{width:190px;height:190px;border:none;border-radius:50%;background:#ff69b4;color:#fff;font-size:70px}
-#msg{font-size:2rem;color:#ff4d97}
-.fx{position:fixed;pointer-events:none}
-@keyframes bob{50%{transform:translateY(-8px)}}
+/* ==========================================================
+   Popopon Version 5.0
+   style.css 1/4
+   Professional Edition
+========================================================== */
+
+/* ==========================================================
+   Reset
+========================================================== */
+
+*,
+*::before,
+*::after{
+
+    margin:0;
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+:root{
+
+    --pink:#ff8fc7;
+    --pink-light:#ffd6ea;
+
+    --blue:#b8ecff;
+    --yellow:#fff3a8;
+    --green:#c8ffd4;
+    --purple:#d8c8ff;
+
+    --white:#ffffff;
+
+    --text:#444;
+
+    --shadow:
+        0 10px 30px
+        rgba(0,0,0,.08);
+
+    --glass:
+        rgba(255,255,255,.65);
+
+    --radius:28px;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    color:var(--text);
+
+    font-family:
+
+        "Hiragino Maru Gothic ProN",
+
+        "Yu Gothic UI",
+
+        sans-serif;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #8fdcff 0%,
+
+            #b8efff 35%,
+
+            #fff7d5 70%,
+
+            #ffd8ef 100%
+
+        );
+
+}
+
+/* ==========================================================
+   Background
+========================================================== */
+
+#background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:-100;
+
+}
+
+#cloudLayer,
+#bubbleLayer,
+#petalLayer,
+#effectLayer{
+
+    position:absolute;
+
+    inset:0;
+
+}
+
+/* ==========================================================
+   Header
+========================================================== */
+
+.header{
+
+    padding-top:40px;
+
+    text-align:center;
+
+}
+
+.header h1{
+
+    font-size:58px;
+
+    color:var(--pink);
+
+    text-shadow:
+
+        0 4px 10px white,
+
+        0 10px 25px
+        rgba(255,105,180,.25);
+
+}
+
+.header p{
+
+    margin-top:12px;
+
+    font-size:22px;
+
+    color:#666;
+
+}
+
+/* ==========================================================
+   Main
+========================================================== */
+
+.container{
+
+    width:min(92%,680px);
+
+    margin:30px auto 60px;
+
+}
+
+/* ==========================================================
+   Card
+========================================================== */
+
+.statusCard,
+.characterCard,
+.buttonArea,
+.rewardCard,
+.collectionCard,
+.achievementCard,
+.dailyCard,
+.rareCard,
+.settingCard{
+
+    margin-bottom:24px;
+
+    padding:24px;
+
+    border-radius:var(--radius);
+
+    background:var(--glass);
+
+    backdrop-filter:blur(16px);
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ==========================================================
+   Status
+========================================================== */
+
+.statusCard{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(3,1fr);
+
+    gap:18px;
+
+}
+
+.statusItem{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    text-align:center;
+
+}
+
+.label{
+
+    display:block;
+
+    font-size:14px;
+
+    color:#777;
+
+    margin-bottom:8px;
+
+}
+
+#level,
+#score,
+#combo{
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    color:var(--pink);
+
+}
+
+/* ==========================================================
+   Character
+========================================================== */
+
+.characterCard{
+
+    text-align:center;
+
+}
+
+#pet{
+
+    font-size:140px;
+
+    line-height:1;
+
+    animation:
+
+        petFloat
+
+        3s
+
+        ease-in-out
+
+        infinite;
+
+}
+
+#message{
+
+    margin-top:18px;
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    color:var(--pink);
+
+}
+
+/* ==========================================================
+   Main Button
+========================================================== */
+
+.buttonArea{
+
+    text-align:center;
+
+}
+
+#popButton{
+
+    width:220px;
+
+    height:220px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    font-size:90px;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #ffb2db,
+
+            #ff78b7
+
+        );
+
+    color:white;
+
+    box-shadow:
+
+        0 20px 40px
+
+        rgba(255,105,180,.35);
+
+    transition:
+
+        transform .15s,
+
+        box-shadow .15s;
+
+}
+
+#popButton:hover{
+
+    transform:
+
+        scale(1.05);
+
+}
+
+#popButton:active{
+
+    transform:
+
+        scale(.95);
+
+}
+
+/* ==========================================================
+   Reward
+========================================================== */
+
+.rewardCard h2{
+
+    margin-bottom:12px;
+
+    text-align:center;
+
+    color:var(--pink);
+
+}
+
+#rewardText{
+
+    text-align:center;
+
+    font-size:22px;
+
+    line-height:1.8;
+
+}
+
+/* ==========================================================
+   Animation
+========================================================== */
+
+@keyframes petFloat{
+
+    0%{
+
+        transform:
+
+            translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+
+            translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:
+
+            translateY(0);
+
+    }
+
+}
+/* ==========================================================
+   Collection Card
+========================================================== */
+
+.collectionCard h2,
+.achievementCard h2,
+.dailyCard h2,
+.rareCard h2,
+.settingCard h2{
+
+    color:var(--pink);
+
+    font-size:28px;
+
+    text-align:center;
+
+    margin-bottom:18px;
+
+}
+
+.cardHeader{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+
+}
+
+#collectionCount{
+
+    background:var(--pink);
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-weight:bold;
+
+    font-size:15px;
+
+}
+
+/* ==========================================================
+   Collection Grid
+========================================================== */
+
+#collectionGrid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(auto-fill,minmax(80px,1fr));
+
+    gap:16px;
+
+}
+
+.collectionItem{
+
+    aspect-ratio:1;
+
+    border-radius:22px;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:42px;
+
+    cursor:pointer;
+
+    transition:
+
+        transform .2s,
+
+        box-shadow .2s;
+
+    box-shadow:
+
+        0 8px 20px
+
+        rgba(0,0,0,.08);
+
+}
+
+.collectionItem:hover{
+
+    transform:
+
+        translateY(-4px)
+        scale(1.08);
+
+}
+
+.collectionItem.locked{
+
+    filter:grayscale(1);
+
+    opacity:.35;
+
+}
+
+/* ==========================================================
+   Achievement
+========================================================== */
+
+#achievementList{
+
+    list-style:none;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+#achievementList li{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:14px 18px;
+
+    box-shadow:
+
+        0 6px 16px
+
+        rgba(0,0,0,.06);
+
+    transition:
+
+        transform .2s;
+
+}
+
+#achievementList li:hover{
+
+    transform:
+
+        translateX(6px);
+
+}
+
+/* ==========================================================
+   Daily Bonus
+========================================================== */
+
+#dailyBonus{
+
+    text-align:center;
+
+    font-size:20px;
+
+    margin-bottom:20px;
+
+}
+
+#dailyButton{
+
+    display:block;
+
+    margin:auto;
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:
+
+        14px 32px;
+
+    border-radius:999px;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #ffe98f,
+
+            #ffd451
+
+        );
+
+    color:#7b5a00;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    transition:
+
+        transform .15s,
+
+        box-shadow .15s;
+
+    box-shadow:
+
+        0 12px 22px
+
+        rgba(255,200,0,.25);
+
+}
+
+#dailyButton:hover{
+
+    transform:
+
+        scale(1.05);
+
+}
+
+#dailyButton:active{
+
+    transform:
+
+        scale(.95);
+
+}
+
+/* ==========================================================
+   Rare Character
+========================================================== */
+
+#rareCharacter{
+
+    width:170px;
+
+    height:170px;
+
+    margin:22px auto;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:90px;
+
+    background:
+
+        radial-gradient(
+
+            circle,
+
+            #fff,
+
+            #ffeef8
+
+        );
+
+    box-shadow:
+
+        0 0 30px
+
+        rgba(255,105,180,.35);
+
+}
+
+#rareText{
+
+    text-align:center;
+
+    font-size:20px;
+
+}
+
+/* ==========================================================
+   Settings
+========================================================== */
+
+.settingRow{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px 0;
+
+    border-bottom:
+
+        1px solid
+
+        rgba(0,0,0,.08);
+
+}
+
+.settingRow:last-child{
+
+    border-bottom:none;
+
+}
+
+.settingRow label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:18px;
+
+}
+
+.settingRow input{
+
+    width:22px;
+
+    height:22px;
+
+}
+
+#resetButton{
+
+    width:100%;
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:14px;
+
+    border-radius:18px;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #ffb0b0,
+
+            #ff7f7f
+
+        );
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:
+
+        transform .15s;
+
+}
+
+#resetButton:hover{
+
+    transform:
+
+        scale(1.02);
+
+}
+
+#resetButton:active{
+
+    transform:
+
+        scale(.98);
+
+}
+/* ==========================================================
+   Modal
+========================================================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+        rgba(0,0,0,.45);
+
+    z-index:9999;
+
+    opacity:1;
+
+    transition:.3s;
+
+}
+
+.hidden{
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+.modalContent{
+
+    width:min(90%,420px);
+
+    padding:32px;
+
+    border-radius:28px;
+
+    text-align:center;
+
+    background:white;
+
+    box-shadow:
+
+        0 25px 60px
+
+        rgba(0,0,0,.25);
+
+}
+
+.modalContent h2{
+
+    color:var(--pink);
+
+    margin-bottom:18px;
+
+}
+
+.modalContent p{
+
+    line-height:1.8;
+
+    margin-bottom:24px;
+
+}
+
+#closeModal{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:14px 28px;
+
+    border-radius:999px;
+
+    background:var(--pink);
+
+    color:white;
+
+    font-size:18px;
+
+}
+
+/* ==========================================================
+   Loading
+========================================================== */
+
+#loadingScreen{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+
+        linear-gradient(
+
+            180deg,
+
+            #8fdcff,
+
+            #ffdff0
+
+        );
+
+    z-index:99999;
+
+}
+
+.loadingBox{
+
+    text-align:center;
+
+}
+
+.loadingIcon{
+
+    font-size:80px;
+
+    animation:
+
+        loadingBounce
+
+        1s infinite;
+
+}
+
+@keyframes loadingBounce{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-18px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================================
+   Effect Container
+========================================================== */
+
+#effectContainer{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:1000;
+
+}
+
+/* ==========================================================
+   Sparkle
+========================================================== */
+
+.sparkle{
+
+    position:absolute;
+
+    font-size:28px;
+
+    animation:
+
+        sparkleAnimation
+
+        1s forwards;
+
+}
+
+@keyframes sparkleAnimation{
+
+    from{
+
+        transform:
+
+            scale(.3)
+            rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+
+            scale(2)
+            rotate(180deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================================================
+   Petal
+========================================================== */
+
+.petal{
+
+    position:absolute;
+
+    top:-80px;
+
+    font-size:28px;
+
+    animation:
+
+        petalFall
+
+        linear forwards;
+
+}
+
+@keyframes petalFall{
+
+    from{
+
+        transform:
+
+            translateY(0)
+            rotate(0deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+
+            translateY(120vh)
+            rotate(720deg);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================================================
+   Bubble
+========================================================== */
+
+.bubble{
+
+    position:absolute;
+
+    bottom:-120px;
+
+    font-size:30px;
+
+    animation:
+
+        bubbleRise
+
+        linear forwards;
+
+}
+
+@keyframes bubbleRise{
+
+    from{
+
+        transform:
+
+            translateY(0)
+            scale(.4);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+
+            translateY(-130vh)
+            scale(1.6);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ==========================================================
+   Cloud
+========================================================== */
+
+.cloud{
+
+    position:absolute;
+
+    width:220px;
+
+    height:70px;
+
+    background:white;
+
+    border-radius:999px;
+
+    opacity:.75;
+
+    filter:blur(1px);
+
+    animation:
+
+        cloudMove
+
+        linear infinite;
+
+}
+
+.cloud::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:90px;
+
+    height:90px;
+
+    left:24px;
+
+    top:-30px;
+
+    border-radius:50%;
+
+    background:white;
+
+}
+
+.cloud::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:110px;
+
+    height:110px;
+
+    right:20px;
+
+    top:-42px;
+
+    border-radius:50%;
+
+    background:white;
+
+}
+
+@keyframes cloudMove{
+
+    from{
+
+        transform:translateX(-300px);
+
+    }
+
+    to{
+
+        transform:translateX(calc(100vw + 400px));
+
+    }
+
+}
+
+/* ==========================================================
+   Rare Glow
+========================================================== */
+
+.rare{
+
+    animation:
+
+        rareGlow
+
+        2s infinite;
+
+}
+
+@keyframes rareGlow{
+
+    0%{
+
+        box-shadow:
+
+            0 0 10px #fff;
+
+    }
+
+    50%{
+
+        box-shadow:
+
+            0 0 45px gold,
+
+            0 0 80px hotpink;
+
+    }
+
+    100%{
+
+        box-shadow:
+
+            0 0 10px #fff;
+
+    }
+
+}
+/* ==========================================================
+   Footer
+========================================================== */
+
+.footer{
+
+    padding:40px 20px 60px;
+
+    text-align:center;
+
+    color:#777;
+
+    font-size:15px;
+
+    line-height:2;
+
+}
+
+.footer p{
+
+    margin:4px 0;
+
+}
+
+/* ==========================================================
+   Utility
+========================================================== */
+
+.fadeIn{
+
+    animation:
+
+        fadeIn .5s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0);
+
+    }
+
+}
+
+.pop{
+
+    animation:
+
+        pop .2s ease;
+
+}
+
+@keyframes pop{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.15);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ==========================================================
+   Scroll Bar
+========================================================== */
+
+::-webkit-scrollbar{
+
+    width:12px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#ffeaf5;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ff9bcf;
+
+    border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#ff75b7;
+
+}
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media (max-width:900px){
+
+    .container{
+
+        width:min(96%,700px);
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .header h1{
+
+        font-size:44px;
+
+    }
+
+    .header p{
+
+        font-size:18px;
+
+    }
+
+    .statusCard{
+
+        grid-template-columns:1fr;
+
+    }
+
+    #pet{
+
+        font-size:110px;
+
+    }
+
+    #message{
+
+        font-size:24px;
+
+    }
+
+    #popButton{
+
+        width:180px;
+
+        height:180px;
+
+        font-size:72px;
+
+    }
+
+    #collectionGrid{
+
+        grid-template-columns:
+
+            repeat(3,1fr);
+
+    }
+
+    .cardHeader{
+
+        flex-direction:column;
+
+        gap:10px;
+
+    }
+
+}
+
+@media (max-width:480px){
+
+    body{
+
+        font-size:15px;
+
+    }
+
+    .header{
+
+        padding-top:25px;
+
+    }
+
+    .header h1{
+
+        font-size:36px;
+
+    }
+
+    .header p{
+
+        font-size:16px;
+
+    }
+
+    .statusItem{
+
+        padding:14px;
+
+    }
+
+    #level,
+    #score,
+    #combo{
+
+        font-size:28px;
+
+    }
+
+    #pet{
+
+        font-size:90px;
+
+    }
+
+    #message{
+
+        font-size:20px;
+
+    }
+
+    #popButton{
+
+        width:150px;
+
+        height:150px;
+
+        font-size:60px;
+
+    }
+
+    #collectionGrid{
+
+        grid-template-columns:
+
+            repeat(2,1fr);
+
+    }
+
+    .modalContent{
+
+        padding:24px;
+
+    }
+
+}
+
+/* ==========================================================
+   Future Dark Mode
+========================================================== */
+
+@media (prefers-color-scheme:dark){
+
+    body.dark{
+
+        background:#1f2330;
+
+        color:white;
+
+    }
+
+}
+
+/* ==========================================================
+   Accessibility
+========================================================== */
+
+button:focus-visible,
+input:focus-visible{
+
+    outline:4px solid #ff8fc7;
+
+    outline-offset:3px;
+
+}
+
+button{
+
+    font-family:inherit;
+
+}
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+/* ==========================================================
+   End of File
+========================================================== */

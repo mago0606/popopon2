@@ -1,10 +1,451 @@
-<!doctype html><html lang='ja'><head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1'>
-<link rel='stylesheet' href='style.css'><title>ぽぽぽん</title></head>
-<body><div class='sky'><div class='rainbow'></div></div>
-<main class='card'>
-<h1>🌈ぽぽぽん！</h1>
-<img id='pet' src='assets/dog.svg'>
-<button id='pop'>🐾</button>
-<div id='msg'>タップしてね！</div>
-</main><script src='app.js'></script></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<meta
+name="theme-color"
+content="#ff9ed1">
+
+<meta
+name="description"
+content="ぽぽぽん！かわいいタップゲーム">
+
+<title>🌈ぽぽぽん！ Version 5.0</title>
+
+<link
+rel="manifest"
+href="manifest.json">
+
+<link
+rel="stylesheet"
+href="style.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+背景
+========================== -->
+
+<div id="background">
+
+<div id="cloudLayer"></div>
+
+<div id="bubbleLayer"></div>
+
+<div id="petalLayer"></div>
+
+<div id="effectLayer"></div>
+
+</div>
+
+<!-- ==========================
+ヘッダー
+========================== -->
+
+<header class="header">
+
+<h1>
+
+🌈 ぽぽぽん！
+
+</h1>
+
+<p>
+
+かわいいどうぶつと遊ぼう♪
+
+</p>
+
+</header>
+
+<!-- ==========================
+メイン
+========================== -->
+
+<main class="container">
+
+<!-- ステータス -->
+
+<section class="statusCard">
+
+<div class="statusItem">
+
+<span class="label">
+
+🏆 LEVEL
+
+</span>
+
+<span
+id="level">
+
+1
+
+</span>
+
+</div>
+
+<div class="statusItem">
+
+<span class="label">
+
+⭐ SCORE
+
+</span>
+
+<span
+id="score">
+
+0
+
+</span>
+
+</div>
+
+<div class="statusItem">
+
+<span class="label">
+
+🔥 COMBO
+
+</span>
+
+<span
+id="combo">
+
+0
+
+</span>
+
+</div>
+
+</section>
+
+<!-- キャラクター -->
+
+<section
+class="characterCard">
+
+<div
+id="pet">
+
+🐶
+
+</div>
+
+<p
+id="message">
+
+タップしてね！
+
+</p>
+
+</section>
+
+<!-- メインボタン -->
+
+<section
+class="buttonArea">
+
+<button
+id="popButton">
+
+🐾
+
+</button>
+
+</section>
+
+<!-- ごほうび -->
+
+<section
+class="rewardCard">
+
+<h2>
+
+🎁 ごほうび
+
+</h2>
+
+<p
+id="rewardText">
+
+まだありません
+
+</p>
+
+</section>
+<!-- ==========================
+図鑑
+========================== -->
+
+<section class="collectionCard">
+
+    <div class="cardHeader">
+
+        <h2>📖 どうぶつ図鑑</h2>
+
+        <span id="collectionCount">
+
+            0 / 100
+
+        </span>
+
+    </div>
+
+    <div id="collectionGrid">
+
+    </div>
+
+</section>
+
+<!-- ==========================
+実績
+========================== -->
+
+<section class="achievementCard">
+
+    <div class="cardHeader">
+
+        <h2>🏆 実績</h2>
+
+    </div>
+
+    <ul id="achievementList">
+
+        <li>🎉 はじめてタップする</li>
+
+        <li>⭐ 100ポイント達成</li>
+
+        <li>🔥 50コンボ達成</li>
+
+        <li>💎 レアキャラ発見</li>
+
+    </ul>
+
+</section>
+
+<!-- ==========================
+デイリーボーナス
+========================== -->
+
+<section class="dailyCard">
+
+    <h2>
+
+        🎁 デイリーボーナス
+
+    </h2>
+
+    <p id="dailyBonus">
+
+        毎日遊ぶとプレゼント！
+
+    </p>
+
+    <button id="dailyButton">
+
+        受け取る
+
+    </button>
+
+</section>
+
+<!-- ==========================
+レアキャラクター
+========================== -->
+
+<section class="rareCard">
+
+    <h2>
+
+        🌈 今日のレアキャラ
+
+    </h2>
+
+    <div id="rareCharacter">
+
+        ❔
+
+    </div>
+
+    <p id="rareText">
+
+        タップすると出会えるかも！
+
+    </p>
+
+</section>
+
+<!-- ==========================
+設定
+========================== -->
+
+<section class="settingCard">
+
+    <h2>
+
+        ⚙️ 設定
+
+    </h2>
+
+    <div class="settingRow">
+
+        <label>
+
+            <input
+                type="checkbox"
+                id="soundToggle"
+                checked>
+
+            効果音
+
+        </label>
+
+    </div>
+
+    <div class="settingRow">
+
+        <label>
+
+            <input
+                type="checkbox"
+                id="effectToggle"
+                checked>
+
+            エフェクト
+
+        </label>
+
+    </div>
+
+    <div class="settingRow">
+
+        <button id="resetButton">
+
+            データをリセット
+
+        </button>
+
+    </div>
+
+</section>
+<!-- ==========================
+お知らせモーダル
+========================== -->
+
+<div id="modal" class="modal hidden">
+
+    <div class="modalContent">
+
+        <h2 id="modalTitle">
+
+            🌈 おしらせ
+
+        </h2>
+
+        <p id="modalMessage">
+
+            ようこそ！ぽぽぽんへ！
+
+        </p>
+
+        <button id="closeModal">
+
+            とじる
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ==========================
+ローディング
+========================== -->
+
+<div id="loadingScreen">
+
+    <div class="loadingBox">
+
+        <div class="loadingIcon">
+
+            🐾
+
+        </div>
+
+        <p>
+
+            よみこみ中...
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ==========================
+エフェクト生成エリア
+========================== -->
+
+<div id="effectContainer"></div>
+
+<!-- ==========================
+音声
+========================== -->
+
+<audio
+id="tapSound"
+preload="auto">
+</audio>
+
+<audio
+id="levelupSound"
+preload="auto">
+</audio>
+
+<audio
+id="rareSound"
+preload="auto">
+</audio>
+
+<!-- ==========================
+フッター
+========================== -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2025 Popopon Version 5.0
+
+    </p>
+
+    <p>
+
+        Made with ❤️
+
+    </p>
+
+</footer>
+
+</main>
+
+<!-- ==========================
+JavaScript
+========================== -->
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
