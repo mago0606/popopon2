@@ -1,0 +1,1 @@
+body{margin:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#9ee7ff,#fff8c8);font-family:sans-serif}button{width:240px;height:240px;border-radius:50%;font-size:90px;background:#ff8fc1;border:8px solid #fff;animation:b 1s infinite}@keyframes b{50%{transform:scale(1.06)}}#msg{font-size:48px}

@@ -1,0 +1,1 @@
+const a=[['🐶','わんわん'],['🐱','にゃー'],['🐼','ぱんだ'],['🐰','ぴょん']];pop.onclick=()=>{let i=a[Math.floor(Math.random()*a.length)];msg.textContent=i[0]+' '+i[1];document.body.style.background=`hsl(${Math.random()*360},90%,88%)`;};
